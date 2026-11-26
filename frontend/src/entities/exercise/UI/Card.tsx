@@ -17,7 +17,7 @@ type Props = {
 };
 
 export default function Card({ exercise }: Props) {
-  console.log(exercise);
+  // console.log(exercise);
   
   const queryClient = useQueryClient();
   const router = useRouter();

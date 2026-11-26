@@ -16,7 +16,7 @@ export async function getExercisesServerFetch(
   params.forEach((value, key) => {
     url.searchParams.append(key, value);
   });
-  console.log(access);
+  // console.log(access);
   
 
   const res = await fetch(url, {
