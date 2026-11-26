@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { it, describe, expect, beforeEach } from 'vitest'
-import { LocalTokens } from '../features/LocalTokens'
+import { LocalTokens } from './LocalTokens'
 
 describe('LocalTokens', () => {
     beforeEach(() => {

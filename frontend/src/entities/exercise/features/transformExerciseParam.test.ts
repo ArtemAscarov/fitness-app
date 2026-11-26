@@ -1,4 +1,4 @@
-import { transformExerciseParam } from "../features/transformExerciseParam";
+import { transformExerciseParam } from "./transformExerciseParam";
 import { describe, it, expect } from "vitest"
 
 describe("transformExerciseParam", () => {
