@@ -1,6 +1,5 @@
-export type AuthTokens = {
-  accesToken: string;
-  refreshToken: string;
+export type LoginResult = {
+  message: string
 };
 
 export type APIErrorType =

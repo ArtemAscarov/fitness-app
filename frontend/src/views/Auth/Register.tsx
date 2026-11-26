@@ -1,7 +1,7 @@
 "use client";
 
 import { registerFn } from "@/entities/user/api";
-import { APIErrorType, AuthTokens } from "@/shared/types/type";
+import { APIErrorType, LoginResult } from "@/shared/types/type";
 import AlertText from "@/shared/ui/AlertText";
 import Button from "@/shared/ui/button";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -38,7 +38,7 @@ export default function Register({}: Props) {
   });
 
   const mutation = useMutation<
-    AuthTokens,
+    LoginResult,
     AxiosError,
     Parameters<typeof registerFn>[0]
   >({

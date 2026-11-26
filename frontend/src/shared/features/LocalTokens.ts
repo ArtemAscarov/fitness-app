@@ -1,4 +1,7 @@
-import { AuthTokens } from "../types/type";
+type AuthTokens = {
+  refreshToken : string,
+  accesToken: string
+}
 
 class LocalTokensClass {
   private checkWindow() {

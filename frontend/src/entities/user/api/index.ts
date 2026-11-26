@@ -1,5 +1,5 @@
 import { API } from "@/shared/lib/axios";
-import { AuthTokens } from "@/shared/types/type";
+import { LoginResult } from "@/shared/types/type";
 import { User } from "../types";
 
 export const loginFn = async (body: {
@@ -7,7 +7,7 @@ export const loginFn = async (body: {
   password: string;
   remember: boolean;
 }) => {
-  const { data } = await API.post<AuthTokens>("/login", body);
+  const { data } = await API.post<LoginResult>("/login", body);
 
   return data;
 };
@@ -17,7 +17,7 @@ export const registerFn = async (body: {
   password: string;
   remember: boolean;
 }) => {
-  const { data } = await API.post<AuthTokens>("/register", body);
+  const { data } = await API.post<LoginResult>("/register", body);
 
   return data;
 };
