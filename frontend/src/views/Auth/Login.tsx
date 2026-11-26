@@ -1,7 +1,7 @@
 "use client";
 
 import { loginFn } from "@/entities/user/api";
-import { APIErrorType, AuthTokens } from "@/shared/types/type";
+import { APIErrorType, LoginResult } from "@/shared/types/type";
 import AlertText from "@/shared/ui/AlertText";
 import Button from "@/shared/ui/button";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -19,7 +19,7 @@ type ErrorStateType = {
   global: string;
 };
 
-export default function Login({}: Props) {
+export default function Login({ }: Props) {
   const queryClient = useQueryClient();
   const router = useRouter();
   const [isShowPass, setIsShowPass] = useState(false);
@@ -36,7 +36,7 @@ export default function Login({}: Props) {
   });
 
   const mutation = useMutation<
-    AuthTokens,
+    LoginResult,
     AxiosError,
     Parameters<typeof loginFn>[0]
   >({
@@ -114,10 +114,11 @@ export default function Login({}: Props) {
 
           <form onSubmit={onSubmit} className="pt-4 md:pt-6">
             <div className="mb-4">
-              <label className="block mb-2.5 text-sm font-medium text-heading">
+              <label htmlFor="email" className="block mb-2.5 text-sm font-medium text-heading">
                 Ваша почта
               </label>
               <input
+                id="email"
                 type="email"
                 value={FormData.email || ""}
                 onChange={onChange("email")}
@@ -131,11 +132,12 @@ export default function Login({}: Props) {
             </div>
 
             <div className="mb-6">
-              <label className="block mb-2.5 text-sm font-medium text-heading">
+              <label htmlFor="password" className="block mb-2.5 text-sm font-medium text-heading">
                 Ваш пароль
               </label>
               <div className="w-full rounded-base px-3 py-2.5 bg-neutral-secondary-medium rounded-sm text-white border border-default-medium flex">
                 <input
+                  id="password"
                   type={isShowPass ? "text" : "password"}
                   value={FormData.password || ""}
                   onChange={onChange("password")}
