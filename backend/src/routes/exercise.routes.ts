@@ -16,6 +16,8 @@ import {
 
 const ExerciseRoter = Router();
 
+const adminOnly = CheckAuth({ isStrict: true, accessedRoles: ["ADMIN"] });
+
 ExerciseRoter.get(
   "/",
   CheckAuth(),
@@ -25,23 +27,23 @@ ExerciseRoter.get(
 
 ExerciseRoter.delete(
   "/:id",
+  adminOnly,
   paramValidator(IdParamsSchema),
-  CheckAuth(),
   ExerciseController.delete,
 );
 
 ExerciseRoter.post(
   "/",
+  adminOnly,
   bodyValidator(ExerciseSchema),
-  CheckAuth(),
   ExerciseController.post,
 );
 
 ExerciseRoter.patch(
   "/:id",
+  adminOnly,
   paramValidator(IdParamsSchema),
   bodyValidator(ExerciseSchemaPatch),
-  CheckAuth(),
   ExerciseController.patch,
 );
 
@@ -54,12 +56,14 @@ ExerciseRoter.get(
 
 ExerciseRoter.post(
   "/connectToCategory",
+  adminOnly,
   bodyValidator(ExerciseCategroyUpdate),
   ExerciseController.connectToCategory,
 );
 
 ExerciseRoter.post(
   "/disconnectToCategory",
+  adminOnly,
   bodyValidator(ExerciseCategroyUpdate),
   ExerciseController.disconnectToCategroy,
 );

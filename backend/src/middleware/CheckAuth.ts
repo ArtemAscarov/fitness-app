@@ -40,7 +40,7 @@ export const CheckAuth =
       }
 
       if (accessedRoles && !accessedRoles.includes(foughtUser.role))
-        return badReq();
+        return badReq(403);
 
       res.locals.user = foughtUser;
       next();
