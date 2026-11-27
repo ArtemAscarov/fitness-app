@@ -7,7 +7,6 @@ describe('NoData Component', () => {
 
     it("Элемент рендерит extra text", () => {
         render(<NoData extraText="testing extra text" />)
-        console.log(screen.getByText("testing extra text"));
         
         expect(screen.getByText("testing extra text")).toBeInTheDocument()
     })
