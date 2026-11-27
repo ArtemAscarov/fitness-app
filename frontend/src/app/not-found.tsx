@@ -1,8 +1,6 @@
 import Link from "@/shared/ui/Link";
 
-type Props = {};
-
-export default function notFind({}: Props) {
+export default function notFind() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-[#0d0f15] text-gray-300 px-6">
       <h1 className="text-7xl md:text-[120px] font-bold text-white tracking-widest">

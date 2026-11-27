@@ -8,17 +8,16 @@ import { ReactNode, useEffect } from "react";
 
 type Props = { children: ReactNode };
 
-export default function layout({ children }: Props) {
+export default function AdminLayout({ children }: Props) {
   const { data, isLoading } = useQuery(getUserQueryOptions());
   const router = useRouter();
 
   useEffect(() => {
-    if ((!isLoading && !data) || data?.role !== "ADMIN")
-      router.push("/exercise");
-  }, [data, isLoading]);
+    if (isLoading) return
+    if (data?.role !== "ADMIN") router.push("/exercise");
+  }, [data, isLoading, router]);
 
   if (!data || data?.role !== "ADMIN") return <NoData />;
 
   return children;
 }
-  

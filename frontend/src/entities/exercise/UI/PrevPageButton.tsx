@@ -4,9 +4,8 @@ import Button from "@/shared/ui/button";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
-type Props = {};
 
-export default function PrevPageButton({}: Props) {
+export default function PrevPageButton() {
   const router = useRouter();
 
   const onClick = () => {

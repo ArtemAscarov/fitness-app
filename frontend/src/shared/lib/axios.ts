@@ -42,7 +42,7 @@ API.interceptors.response.use(
     try {
       await refreshOnce();
       return API(conf);
-    } catch (err: any) {
+    } catch (err: unknown) {
       return Promise.reject(err);
     }
   },

@@ -8,12 +8,10 @@ import NoData from "@/shared/ui/NoData";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 
-type Props = {};
-
-export default function Index({}: Props) {
+export default function Index() {
   const search = useSearchParams();
   const { data, isLoading } = useQuery(
-    getExercisesQueryOptions({ isFavorite: true, ...transformParams(search) }),
+    getExercisesQueryOptions({ isFavorite: 'true', ...transformParams(search) }),
   );
 
   return (

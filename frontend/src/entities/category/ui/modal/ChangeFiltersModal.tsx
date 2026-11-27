@@ -9,9 +9,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { CategoryGroup } from "../../type";
 
-type Props = {};
 
-export default function ChangeFiltersModal({}: Props) {
+export default function ChangeFiltersModal() {
   useBlockScroll(true);
   const router = useRouter();
   const searchParams = useSearchParams();

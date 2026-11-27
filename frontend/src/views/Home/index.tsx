@@ -1,9 +1,8 @@
 import Link from "@/shared/ui/Link";
 import Image from "next/image";
 
-type Props = {};
 
-export default function Index({}: Props) {
+export default function Index() {
   const stats = [
     {
       value: "10,000+",

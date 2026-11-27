@@ -1,8 +1,7 @@
 import Link from "@/shared/ui/Link";
 
-type Props = {};
 
-export default function Footer({}: Props) {
+export default function Footer() {
   return (
     <footer className="bg-[#0d0f15] text-gray-300 py-10 px-4">
       <div className="max-w-[1600px] w-full mx-auto">

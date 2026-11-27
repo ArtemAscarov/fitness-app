@@ -4,14 +4,13 @@ import { loginFn } from "@/entities/user/api";
 import { APIErrorType, LoginResult } from "@/shared/types/type";
 import AlertText from "@/shared/ui/AlertText";
 import Button from "@/shared/ui/button";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChangeEvent, FormEvent, useState } from "react";
 
-type Props = {};
 
 type ErrorStateType = {
   email: string[];
@@ -19,7 +18,7 @@ type ErrorStateType = {
   global: string;
 };
 
-export default function Login({ }: Props) {
+export default function Login() {
   const queryClient = useQueryClient();
   const router = useRouter();
   const [isShowPass, setIsShowPass] = useState(false);
@@ -44,7 +43,7 @@ export default function Login({ }: Props) {
 
     onError: (e) => {
       const error = e.response?.data as APIErrorType | undefined;
-      let localErrors: ErrorStateType = {
+      const localErrors: ErrorStateType = {
         email: [],
         password: [],
         global: "",

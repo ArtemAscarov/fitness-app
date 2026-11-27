@@ -1,5 +1,4 @@
 import Footer from "@/widgets/Footer";
-import Header from "@/widgets/Header";
 
 type Props = {
   children: React.ReactNode;

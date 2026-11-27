@@ -5,7 +5,7 @@ import { transformExerciseParam } from "../features/transformExerciseParam";
 import { SERVER_BACKEND_URL } from "@/shared/config/backend";
 
 export async function getExercisesServerFetch(
-  filters: Record<string, any>,
+  filters: Record<string, string>,
 ): Promise<PaginationResultType<Exercise>> {
   const cookieStore = await cookies();
   const access = cookieStore.get("accessToken")?.value;

@@ -8,9 +8,8 @@ import { useSearchParams } from "next/navigation";
 import { transformParams } from "@/shared/features/TransformParams";
 import Pagination from "@/entities/exercise/UI/Pagination";
 
-type Props = {};
 
-export default function Index({}: Props) {
+export default function Index() {
   const search = useSearchParams();
 
   const { data, isLoading } = useQuery(

@@ -8,5 +8,5 @@ export type Category = {
   id: number;
   name: string;
   slug: string;
-  categoryGroupId: Number;
+  categoryGroupId: number;
 };

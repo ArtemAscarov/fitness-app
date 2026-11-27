@@ -6,14 +6,12 @@ type params = {
 };
 
 export function useDebounce({ text, delay = 400 }: params) {
-  const [debouncedText, setDebouncedText] = useState("");
-  const [isPending, setIsPending] = useState(false);
+  const [debouncedText, setDebouncedText] = useState(text);
+  const isPending = text !== debouncedText
 
   useEffect(() => {
-    setIsPending(true);
     const key = setTimeout(() => {
       setDebouncedText(text);
-      setIsPending(false);
     }, delay);
 
     return () => clearTimeout(key);

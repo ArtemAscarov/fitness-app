@@ -1,6 +1,6 @@
 import { getExercisesFn } from "../api";
 
-export const getExercisesQueryOptions = (filters: Record<any, any> = {}) => ({
+export const getExercisesQueryOptions = (filters: Record<string, string> = {}) => ({
   queryKey: ["exercise", filters],
   queryFn: () => getExercisesFn(filters),
   staleTime: 1000 * 60 * 10,

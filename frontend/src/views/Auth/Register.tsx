@@ -11,7 +11,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChangeEvent, FormEvent, useState } from "react";
 
-type Props = {};
 
 type ErrorStateType = {
   email: string[];
@@ -19,7 +18,7 @@ type ErrorStateType = {
   global: string;
 };
 
-export default function Register({}: Props) {
+export default function Register() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const [isShowPass, setIsShowPass] = useState(false);
@@ -50,7 +49,7 @@ export default function Register({}: Props) {
     onError: (err) => {
       const e = err.response?.data as APIErrorType;
 
-      let localErrors: ErrorStateType = {
+      const localErrors: ErrorStateType = {
         email: [],
         password: [],
         global: "",

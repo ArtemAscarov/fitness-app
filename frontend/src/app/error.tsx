@@ -2,7 +2,7 @@
 
 import Link from "@/shared/ui/Link";
 
-type Props = { error: any; reset: () => void };
+type Props = { error: Error; reset: () => void };
 
 export default function error({ error, reset }: Props) {
   console.log(error);

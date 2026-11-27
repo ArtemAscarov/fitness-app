@@ -16,8 +16,8 @@ export default async function Page({
   const search = await searchParams;
 
   await queryClient.prefetchQuery({
-    ...getExercisesQueryOptions({ isFavorite: true, ...search }),
-    queryFn: () => getExercisesServerFetch({ isFavorite: true, ...search }),
+    ...getExercisesQueryOptions({ isFavorite: 'true', ...search }),
+    queryFn: () => getExercisesServerFetch({ isFavorite: 'true', ...search }),
   });
 
   return (

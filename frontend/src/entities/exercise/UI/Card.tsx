@@ -9,7 +9,6 @@ import { PaginationResultType } from "@/shared/types/type";
 import { getUserQueryOptions } from "@/entities/user/features/getUserQueryOptions";
 import { useRouter } from "next/navigation";
 import { cn } from "@/shared/lib/cn";
-import Link from "@/shared/ui/Link";
 import Button from "@/shared/ui/button";
 
 type Props = {
@@ -32,7 +31,7 @@ export default function Card({ exercise }: Props) {
       }),
     onSuccess: () => {
       queryClient.setQueriesData(
-        { queryKey: ["exercise", { isFavorite: true }] },
+        { queryKey: ["exercise", { isFavorite: 'true' }] },
         (old: PaginationResultType<Exercise> | undefined) => {
           if (!old) return old;
           return {

@@ -3,7 +3,7 @@ import { cn } from "../lib/cn";
 type Props = {
   item: target;
   className?: string;
-  onClick: () => any;
+  onClick: () => void;
   isActive?: boolean;
 };
 
