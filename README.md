@@ -1,8 +1,10 @@
 # FitnesPro
 
+[![Frontend CI](https://github.com/ArtemAscarov/fitness-app/actions/workflows/frontend.yml/badge.svg)](https://github.com/ArtemAscarov/fitness-app/actions/workflows/frontend.yml)
+
 Каталог фитнес-упражнений: регистрация и вход, фильтры по категориям, избранное, админ-панель для управления упражнениями.
 
-**Стек:** Next.js 16 · React 19 · TanStack Query · Express 5 · Prisma · PostgreSQL · Docker
+**Стек:** Next.js 16 · React 19 · TanStack Query · Express 5 · Prisma · PostgreSQL · Docker · Vitest · Testing Library · MSW · GitHub Actions
 
 ## Живое демо
 
@@ -116,6 +118,25 @@ npm run dev               # http://localhost:3000
 - **Демо-пользователя нет после обновления сида.** Сид пропускает непустую базу. Нужно `docker compose down -v` или `seed --force`.
 - **Порт занят.** 3000 или 3001 занят другой программой: остановите её или поменяйте левую часть в `ports:`.
 - **`docker` не находит движок.** Docker Desktop не запущен.
+
+## Тесты
+
+Фронтенд покрыт тестами на Vitest. Они запускаются в CI на каждый push и pull request в `main`.
+
+| Уровень | Инструменты | Что проверяется |
+| ------- | ----------- | --------------- |
+| unit | Vitest | сборка URL-параметров фильтров, работа с localStorage/sessionStorage |
+| компонентные | Testing Library, user-event, jest-dom | рендер и взаимодействие с UI-компонентами |
+| сетевые сценарии | MSW | форма входа: успех с редиректом, 401, ошибки валидации от сервера, недоступность сети, клиентская проверка пароля |
+
+Запросы перехватываются MSW на уровне сети, поэтому axios, его интерцептор и React Query в тестах работают по-настоящему, подменён только ответ сервера.
+
+```bash
+cd frontend
+npm test
+```
+
+**CI** ([`.github/workflows/frontend.yml`](.github/workflows/frontend.yml)): lint → проверка типов → тесты → сборка.
 
 ## Документация
 

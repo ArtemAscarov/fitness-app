@@ -10,6 +10,7 @@ Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4. Как зап�
 | `npm run build` | production-сборка (`output: "standalone"`) |
 | `npm start` | запуск собранного приложения |
 | `npm run lint` | ESLint |
+| `npm test` | тесты (Vitest), один прогон |
 
 ## Структура (Feature-Sliced Design)
 
