@@ -1,4 +1,4 @@
-# FitnesPro
+# FitnessPro
 
 [![Frontend CI](https://github.com/ArtemAscarov/fitness-app/actions/workflows/frontend.yml/badge.svg)](https://github.com/ArtemAscarov/fitness-app/actions/workflows/frontend.yml)
 
@@ -10,7 +10,7 @@
 
 **https://fitness-app-xi-henna.vercel.app**: вход `demo@example.com` / `demo12345`
 
-> Бэкенд на бесплатном тарифе Render засыпает после 15 минут без запросов. Первая загрузка после сна может занять до минуты, дальше всё работает быстро.
+> Бэкенд работает на бесплатном тарифе Render, поэтому изредка возможны задержки при первой загрузке.
 
 | Часть | Где |
 | ----- | --- |

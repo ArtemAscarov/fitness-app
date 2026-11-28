@@ -5,8 +5,8 @@ import { SITE_URL } from "@/shared/config/site";
 
 export const metadata: Metadata = {
   title: {
-    default: "FitnesPro",
-    template: '%s | FitnesPro'
+    default: "FitnessPro",
+    template: '%s | FitnessPro'
   },
   description: "Каталог упражнений с фильтрами по категориям и избранным.",
   metadataBase: new URL(SITE_URL),
