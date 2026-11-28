@@ -6,6 +6,12 @@ import {
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Упражнения",
+  description: "Подбор упражнений по группам мышц и уровню подготовки.",
+};
 
 export default async function Page({
   searchParams,

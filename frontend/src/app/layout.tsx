@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Providers from "@/layouts/Providers";
+import { SITE_URL } from "@/shared/config/site";
 
 export const metadata: Metadata = {
-  title: "FitnesPro",
+  title: {
+    default: "FitnesPro",
+    template: '%s | FitnesPro'
+  },
+  description: "Каталог упражнений с фильтрами по категориям и избранным.",
+  metadataBase: new URL(SITE_URL),
 };
 
 export default function RootLayout({

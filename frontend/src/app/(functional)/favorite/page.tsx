@@ -6,6 +6,9 @@ import {
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Избранное", robots: { index: false } };
 
 export default async function Page({
   searchParams,
